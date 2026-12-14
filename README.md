@@ -36,6 +36,19 @@ npm run deploy                             # シークレット反映のため�
 公開後 `https://timecard.pages.dev`（またはプロジェクト名に応じた URL）で使えます。
 位置情報は HTTPS でのみ取得できます（pages.dev は HTTPS なので問題ありません）。
 
+## 自動デプロイ（GitHub Actions）
+
+`main` に push すると `.github/workflows/deploy.yml` が D1 マイグレーション適用 → Pages デプロイを行います。
+事前に以下が必要です（未設定の間はデプロイをスキップします）。
+
+1. 上の「本番へ公開」の手順で D1 と Pages プロジェクトを作成し、`database_id` を wrangler.toml に反映して push
+2. Cloudflare で API トークンを作成（権限：**アカウント → D1：編集**、**アカウント → Cloudflare Pages：編集**）
+3. GitHub リポジトリの Settings → Secrets and variables → Actions に登録
+   - `CLOUDFLARE_API_TOKEN`：作成したトークン
+   - `CLOUDFLARE_ACCOUNT_ID`：Cloudflare のアカウント ID
+
+`ADMIN_PASSWORD` は Cloudflare 側（`wrangler pages secret put`）に保存されるので、GitHub には登録不要です。
+
 ## 構成
 
 | パス | 内容 |
