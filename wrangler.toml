@@ -5,6 +5,5 @@ compatibility_date = "2025-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "timecard-db"
-# `npx wrangler d1 create timecard-db` で表示された ID に置き換えてください
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "77f6a4b6-4f5d-4895-b051-16e827ee068c"
 migrations_dir = "migrations"
