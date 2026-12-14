@@ -1,0 +1,17 @@
+{
+  "name": "timecard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "build": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply timecard-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply timecard-db --remote",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.50.0"
+  }
+}

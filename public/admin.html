@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タイムカード 管理画面</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin">
+  <section id="login" class="card login hidden">
+    <h1>管理画面ログイン</h1>
+    <form id="login-form">
+      <label>パスワード <input type="password" id="password" autocomplete="current-password" required></label>
+      <button class="primary">ログイン</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <div id="app" class="hidden">
+    <header class="admin-head">
+      <h1>タイムカード 管理</h1>
+      <nav>
+        <button data-tab="report" class="tab active">月次集計</button>
+        <button data-tab="staff" class="tab">スタッフ</button>
+        <a href="/" class="tab">打刻画面</a>
+        <button id="logout" class="tab">ログアウト</button>
+      </nav>
+    </header>
+
+    <section id="tab-report">
+      <div class="toolbar">
+        <button id="prev">◀</button>
+        <input type="month" id="month">
+        <button id="next">▶</button>
+        <span class="spacer"></span>
+        <button id="add-shift">＋ 打刻を追加</button>
+        <button id="csv">CSV ダウンロード</button>
+      </div>
+      <table class="summary">
+        <thead><tr><th>スタッフ</th><th>出勤日数</th><th>勤務時間</th><th></th></tr></thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+      <p class="muted">※ 出勤した日の月に集計します。休憩時間は差し引いていません。行をクリックすると明細を表示します。</p>
+    </section>
+
+    <section id="tab-staff" class="hidden">
+      <form id="staff-form" class="toolbar">
+        <input id="staff-name" placeholder="スタッフ名" maxlength="50" required>
+        <button class="primary">追加</button>
+      </form>
+      <table>
+        <thead><tr><th>名前</th><th>状態</th><th></th></tr></thead>
+        <tbody id="staff-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <dialog id="shift-dialog">
+    <form method="dialog" id="shift-form">
+      <h2 id="shift-title">打刻の修正</h2>
+      <label id="shift-staff-label">スタッフ <select id="shift-staff"></select></label>
+      <label>出勤 <input type="datetime-local" id="shift-in" required></label>
+      <label>退勤 <input type="datetime-local" id="shift-out"></label>
+      <p class="muted">退勤を空にすると「勤務中」になります。</p>
+      <p id="shift-error" class="error"></p>
+      <div class="dialog-buttons">
+        <button value="cancel" formnovalidate>キャンセル</button>
+        <button id="shift-save" value="save" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

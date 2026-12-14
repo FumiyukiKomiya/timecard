@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タイムカード</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="punch">
+  <header class="clock-head">
+    <div id="date" class="date"></div>
+    <div id="time" class="time"></div>
+  </header>
+
+  <main>
+    <!-- 1. スタッフ選択 -->
+    <section id="step-select">
+      <h1>お名前を選んでください</h1>
+      <div id="staff-list" class="staff-grid"></div>
+      <p id="empty" class="muted hidden">スタッフが登録されていません。管理画面から登録してください。</p>
+    </section>
+
+    <!-- 2. 出勤 / 退勤 -->
+    <section id="step-action" class="hidden">
+      <p class="selected-name"><span id="sel-name"></span> さん</p>
+      <p id="sel-status" class="status"></p>
+      <div class="action-buttons">
+        <button id="btn-in" class="big in">出勤</button>
+        <button id="btn-out" class="big out">退勤</button>
+      </div>
+      <button id="btn-back" class="link">← 名前を選び直す</button>
+    </section>
+
+    <!-- 3. 処理中 / 完了 -->
+    <section id="step-result" class="hidden">
+      <p id="result-msg" class="result"></p>
+      <p id="result-sub" class="muted"></p>
+    </section>
+  </main>
+
+  <footer><a href="/admin.html">管理画面</a></footer>
+  <script src="/punch.js"></script>
+</body>
+</html>
